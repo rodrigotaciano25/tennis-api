@@ -8,7 +8,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/tennis_db
     username: tennis_user
-    password: tennis_password
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
     hikari:
@@ -23,7 +23,7 @@ spring:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         format_sql: true
@@ -31,20 +31,8 @@ spring:
           lob:
             non_contextual_creation: true
 
-logging:
-  level:
-    org:
-      hibernate:
-        SQL: DEBUG
-        type:
-          descriptor:
-            sql:
-              BasicBinder: TRACE
-      springframework:
-        web: DEBUG
-
-# ? JWT configs (vais usar depois no JwtUtil)
+# JWT (secret must be a Base64 string of at least 32 bytes)
 jwt:
-  secret: my-super-secret-key
+  secret: ${JWT_SECRET}
   expiration: 3600000 # 1h em ms
   issuer: tennis-api

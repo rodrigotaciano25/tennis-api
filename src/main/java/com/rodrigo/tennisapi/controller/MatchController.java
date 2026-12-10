@@ -55,9 +55,7 @@ public class MatchController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Match> getMatchById(@PathVariable Long id) {
-        Match match = matchService.findById(id);
-        return match != null ? new ResponseEntity<>(match, HttpStatus.OK)
-                : new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        return ResponseEntity.ok(matchService.findById(id));
     }
 
     @GetMapping("/tournament/{name}")
